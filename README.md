@@ -1,48 +1,69 @@
 # AI Resume Reviewer
 
-A production-style AI-powered resume reviewer designed as a portfolio project for AI/ML internships. It combines resume parsing, ATS scoring, keyword analysis, job description matching, and LLM-generated feedback in a polished web experience.
+An LLM-powered resume reviewer designed as a portfolio project for AI/ML internship applications. The system keeps a rule-based ATS and keyword engine as the source of truth, then layers an LLM recruiter reasoning layer on top to produce structured, portfolio-worthy feedback.
 
-## Features
+## What is new
 
-- Upload PDF and DOCX resumes
-- Extract and normalize resume text
-- Score ATS compatibility
-- Analyze grammar and keyword coverage
-- Detect missing skills against a job description
-- Generate recruiter-style improvement suggestions
-- Produce interview readiness insights
-- Export a downloadable review report
+- Gemini/OpenAI-backed review reasoning
+- Structured JSON outputs for recruiter-style analysis
+- Prompt engineering with separate prompt modules
+- Conversational AI chat that remembers the uploaded resume context
+- Rewrite and interview-prep endpoints for richer AI workflows
+- Clean FastAPI architecture with separate services for prompts, parsing, context, LLM calls, and chat
 
-## Tech stack
+## Architecture
 
-- Frontend: Streamlit
-- Backend: FastAPI
-- Parsing: pypdf, python-docx
-- ML: scikit-learn
-- Testing: pytest
+Frontend (Streamlit)
+↓
+FastAPI
+↓
+Resume Parser
+↓
+ATS Engine
+↓
+Keyword Extractor
+↓
+Grammar Checker
+↓
+Job Description Matcher
+↓
+LLM Review Engine
+↓
+Combined JSON Response
+↓
+Frontend
 
-## Project structure
+## Prompt engineering
 
-- backend/
-- frontend/
-- api/
-- services/
-- models/
-- prompts/
-- utils/
-- config/
-- tests/
-- docs/
+Prompts are stored separately under the prompts folder instead of being hardcoded in route handlers.
+
+- prompts/system_prompt.py
+- prompts/resume_review_prompt.py
+- prompts/interview_prompt.py
+- prompts/rewrite_prompt.py
+
+## API endpoints
+
+- POST /review
+- POST /chat
+- POST /rewrite-summary
+- POST /interview-questions
+
+## Environment variables
+
+- GEMINI_API_KEY
+- OPENAI_API_KEY
+- LLM_PROVIDER
+- MODEL_NAME
+- TEMPERATURE
+- MAX_TOKENS
 
 ## Quick start
 
-1. Create a virtual environment and install dependencies.
-2. Start the backend:
-   - `uvicorn backend.main:app --reload`
-3. Start the frontend:
-   - `streamlit run frontend/app.py`
-4. Open the browser and use the UI.
+1. Install dependencies: `pip install -r requirements.txt`
+2. Start the backend: `uvicorn backend.main:app --reload`
+3. Start the frontend: `streamlit run frontend/app.py`
 
 ## Notes
 
-The app is designed to work without an external LLM API by default; when an API key is configured, AI-generated feedback is enabled.
+The app still supports the original rule-based analysis, while the LLM layer augments it with recruiter-style conclusions, rewrite suggestions, and interview preparation.
