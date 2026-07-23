@@ -1,0 +1,23 @@
+Alex Morgan
+Data Scientist | Python | ML | NLP
+
+Professional Summary
+Results-driven data scientist with 3+ years of experience building machine learning systems, developing Python APIs, and deploying analytics solutions. Skilled in Python, SQL, scikit-learn, and cloud environments.
+
+Experience
+Senior Data Analyst, Acme Analytics (2022-Present)
+- Built Python-based ETL pipelines to process customer data at scale.
+- Developed machine learning models for churn prediction and recommendation systems.
+- Improved model accuracy by 18% through feature engineering and hyperparameter tuning.
+- Collaborated with product and engineering teams to deploy analytics features into production.
+
+Data Analyst, Bright Labs (2020-2022)
+- Created dashboards and automated reporting workflows using SQL and Python.
+- Supported A/B testing and business forecasting initiatives.
+- Reduced reporting turnaround time by 35% through automation.
+
+Education
+B.S. Computer Science, State University, 2020
+
+Skills
+Python, SQL, scikit-learn, pandas, NLP, APIs, Docker, AWS
